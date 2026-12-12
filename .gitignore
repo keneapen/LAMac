@@ -1,0 +1,17 @@
+build/
+out/
+game_data/
+*.xex
+*.xexp
+*.iso
+*.god
+*.stfs
+*.sav
+*.bin
+*.bik
+*.wmv
+*.rpf
+*.big
+*.fsb
+*.xsb
+*.xwb

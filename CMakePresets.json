@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "macos-arm64-ninja",
+      "displayName": "macOS arm64 (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_STANDARD": "20",
+        "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+        "CMAKE_CXX_EXTENSIONS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-arm64-ninja",
+      "configurePreset": "macos-arm64-ninja"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "macos-arm64-ninja",
+      "configurePreset": "macos-arm64-ninja",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
