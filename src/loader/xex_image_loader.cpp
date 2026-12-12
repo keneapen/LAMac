@@ -74,12 +74,14 @@ XexImageLoadResult map_xex2_image_to_guest(const ContainerMetadata& meta,
             ft_cfg.code_base = (cfg.code_base != 0u) ? cfg.code_base : base64;
             ft_cfg.code_size = (cfg.code_size != 0u) ? cfg.code_size : span64;
             if (!func_table->init(mem, ft_cfg)) {
+                func_table->reset();
                 result.detail = "Failed to initialize FunctionLookupTable";
                 return result;
             }
         }
 
         if (!func_table->is_initialized()) {
+            func_table->reset();
             result.detail = "FunctionLookupTable is not initialized";
             return result;
         }

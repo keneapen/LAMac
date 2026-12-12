@@ -67,7 +67,7 @@ bool parse_xex2_optional_headers(const uint8_t* data,
                 }
             }
         } else if (entry.key_low_byte == 0x01u) {
-            entry.resolved_byte_length = 1u;
+            entry.resolved_byte_length = 4u;
             entry.payload_in_bounds = true;
         } else {
             entry.resolved_byte_length = static_cast<uint32_t>(entry.key_low_byte) * 4u;
